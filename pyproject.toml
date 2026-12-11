@@ -1,0 +1,54 @@
+[project]
+name = "goal-agent"
+version = "0.1.0"
+description = "A LangGraph goal-setting, tracking, follow-up, and Word dashboard agent powered by Gemini."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "langchain>=1.0",
+    "langchain-google-genai>=4.0",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "langsmith>=0.4",
+    "mcp==2.3.0",
+    "sse-starlette>=3.7.1",
+    "platformdirs>=4.0",
+    "python-docx>=1.1",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "python-dotenv>=1.0",
+    "rich>=13.9",
+    "truststore>=0.10; sys_platform == 'win32'",
+    "tzdata>=2025.2; sys_platform == 'win32'",
+    "typer>=0.15",
+    "uvicorn>=0.56",
+]
+
+[project.scripts]
+goal-agent = "goal_agent.cli:app"
+goal-agent-mcp = "goal_agent.mcp_server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/goal_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["goal_agent"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
